@@ -86,6 +86,16 @@ export default function CartContextProvider({ children }) {
       type: "ADD_ITEM",
       payload: id,
     });
+
+    // Scroll to the top of the page after adding an item
+    if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
+      try {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (e) {
+        // fallback for environments that don't support smooth behavior
+        window.scrollTo(0, 0);
+      }
+    }
   }
 
   // Add a method to handle updating the quantity of an item in the cart
