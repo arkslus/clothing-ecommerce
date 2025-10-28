@@ -1,0 +1,28 @@
+import Header from "./components/Header.jsx";
+import Shop from "./components/Shop.jsx";
+import { DUMMY_PRODUCTS } from "./dummy-products.js";
+import Product from "./components/Product.jsx";
+import CartContextProvider from "./store/ShoppingCartContext.jsx";
+
+function App() {
+  return (
+    <CartContextProvider>
+      <Header />
+      <Shop>
+        {DUMMY_PRODUCTS.map((product) => (
+          <li key={product.id}>
+            <Product {...product} />
+          </li>
+        ))}
+      </Shop>
+
+      <footer className="footer">
+        <small>
+          © {new Date().getFullYear()} SixtinDev Clothing — Built with React
+        </small>
+      </footer> 
+    </CartContextProvider>
+  );
+}
+
+export default App;
